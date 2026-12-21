@@ -1,0 +1,19 @@
+name: Exit Alert
+on:
+  schedule:
+    - cron: "30 10 * * 1-5"   # 4:00 PM IST (NSE closes 3:30 PM IST)
+    # For US stocks use instead: "30 21 * * 1-5"  (after 4 PM ET close, works in both EST and EDT)
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install yfinance pandas requests
+      - run: python check_exit.py
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
