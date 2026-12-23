@@ -4,7 +4,7 @@ import yfinance as yf
 
 DMA = 10
 ONLY_FRESH_CROSS = False   # True: alert only on the day the close first falls below the 10DMA
-SEND_ALL_CLEAR = False     # True: also send a "no exits today" message
+SEND_ALL_CLEAR = True     # True: also send a "no exits today" message
 
 with open("watchlist.txt") as f:
     tickers = [l.strip() for l in f if l.strip() and not l.startswith("#")]
